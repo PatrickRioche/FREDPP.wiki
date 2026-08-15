@@ -6,6 +6,11 @@
 - [[Commandes FRED|Commandes-FRED]]
 - [[Procédures FREDPP|Procedures-FREDPP]]
 - [[Registres et flot|Registres-et-flot]]
+- **Programmation FRED**
+  - [[Structures de programmation|Structures-de-programmation-FRED]]
+  - [[Structures conditionnelles|Conditions-FRED]]
+  - [[Boucles|Boucles-FRED]]
+  - [[Sous-programmes|Sous-programmes-FRED]]
 - [[Fichiers et encodages|Fichiers-et-encodages]]
 - [[Compatibilité historique|Compatibilite-historique]]
 - [[Architecture]]

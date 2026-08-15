@@ -4,7 +4,7 @@
 
 **FREDPP** est une réimplémentation moderne en **C++20** de l’éditeur de texte historique **FRED**, avec pour objectifs la compatibilité historique, la portabilité et la validation automatisée.
 
-> **État documenté : FREDPP v0.0.18**  
+> **État documenté : FREDPP v0.0.18**
 > Pour connaître l’identité exacte de votre exécutable, lancez `?version` dans FREDPP.
 
 ## Filiation
@@ -21,6 +21,13 @@ FREDPP conserve la syntaxe et les comportements historiques lorsqu’ils sont do
 - [[Procedures-FREDPP]] — scripts `.fredpp`, buffers système, labels et sauts.
 - [[Fichiers-et-encodages]] — lecture, écriture, ASCII et UTF-8.
 - [[Registres-et-flot]] — registres numériques et directives de flot.
+
+## Programmation FRED
+
+- [[Structures-de-programmation-FRED]] — conventions d’écriture et structures de base.
+- [[Conditions-FRED]] — `Si-Alors-FinSi` et `Si-Alors-Sinon-FinSi`.
+- [[Boucles-FRED]] — `Tant que` et `Répéter jusqu’à`.
+- [[Sous-programmes-FRED]] — exécution de commandes contenues dans un buffer.
 
 ## Documentation de référence
 
