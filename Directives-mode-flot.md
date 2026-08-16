@@ -28,6 +28,80 @@ Ce mécanisme de composition dynamique est une caractéristique essentielle de F
 
 ---
 
+## Représentation historique des caractères ESCAPE et choix FREDPP
+
+Dans **FRED historique**, plusieurs directives de flot disposaient d'une représentation interne sous forme de caractères de contrôle ASCII. La notation visible `\X` permettait notamment de saisir, sur des terminaux ne disposant pas directement de ces caractères, la valeur de contrôle correspondante.
+
+La documentation historique associe notamment :
+
+| Forme FRED | Valeur historique |
+|---|---|
+| `\B` | octal `030` / control-x |
+| `\C` | octal `036` / control-^ |
+| `\E` | octal `026` / control-v |
+| `\F` | octal `034` / control-\\ |
+| `\L` | octal `031` / control-y |
+| `\N` | octal `003` / control-c |
+| `\O` | octal `027` / control-w |
+| `\R` | octal `035` / control-] |
+| `\S` | octal `032` / control-z |
+| `\W` | octal `037` |
+
+La documentation prévoit également la forme générale :
+
+```text
+\ddd
+```
+
+où `ddd` désigne la valeur **octale** d'un caractère ASCII.
+
+### Différence fondamentale avec FREDPP
+
+Les fichiers de procédures **FREDPP** sont des fichiers texte modernes. Ils peuvent donc conserver directement les notations lisibles :
+
+```text
+\C
+\B
+\S
+\O
+```
+
+FREDPP **ne doit pas imposer une transcription physique** de ces séquences en caractères de contrôle historiques dans les fichiers `.fredpp`.
+
+Par exemple, la séquence :
+
+```text
+\C$
+```
+
+doit être comprise selon la sémantique historique — le caractère `$` est traité littéralement — sans qu'il soit nécessaire de remplacer physiquement `\C` par le caractère ASCII octal `036`.
+
+> **Principe de compatibilité FREDPP**
+>
+> FREDPP reproduit la **syntaxe et la sémantique** des caractères ESCAPE de FRED, mais ne dépend pas de leur représentation physique historique en caractères de contrôle ASCII.
+>
+> Les valeurs octales historiques constituent une information de référence et de compatibilité, et non le format interne imposé à FREDPP.
+
+Le moteur commun de flot doit donc reconnaître les formes textuelles historiques et les convertir vers une représentation interne adaptée à FREDPP, capable notamment de distinguer :
+
+- une directive de flot ;
+- un caractère normal ;
+- un caractère explicitement littéral via `\C` ;
+- un caractère forcé comme spécial via `\O` ;
+- une valeur ASCII introduite explicitement par la notation octale `\ddd`.
+
+Il faut éviter toute implémentation reposant directement sur les anciennes valeurs, par exemple une logique équivalente à :
+
+```text
+si caractère == octal 036 alors ...
+```
+
+car le source FREDPP contient normalement les caractères `\` et `C`, et non le caractère de contrôle `036`.
+
+Cette séparation entre **représentation historique** et **sémantique du langage** permet de conserver la compatibilité FRED tout en utilisant une représentation textuelle moderne, lisible et portable.
+
+---
+
 ## Les directives
 
 | Directive | Fonction historique |
