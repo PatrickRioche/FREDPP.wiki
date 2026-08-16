@@ -1,6 +1,7 @@
 ### FREDPP
 
 * \[\[Accueil|Home]]
+* \[\[Histoire et auteurs : QED → FRED → FREDPP|Historique-QED-FRED-FREDPP]]
 * \[\[Installation]]
 * \[\[Premiers pas|Premiers-pas]]
 * \[\[Commandes FRED|Commandes-FRED]]
