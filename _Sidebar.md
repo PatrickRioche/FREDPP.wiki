@@ -6,6 +6,7 @@
 - [[Commandes FRED|Commandes-FRED]]
 - [[Procédures FREDPP|Procedures-FREDPP]]
 - [[Registres et flot|Registres-et-flot]]
+- [[Directives mode flot|Directives-mode-flot]]
 - **Programmation FRED**
   - [[Structures de programmation|Structures-de-programmation-FRED]]
   - [[Structures conditionnelles|Conditions-FRED]]
