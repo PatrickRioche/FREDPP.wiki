@@ -334,27 +334,93 @@ Des protections pourront être ajoutées si des tests montrent un risque réel d
 
 ---
 
-# 10. Longueur des noms de buffers, modèles et registres
+# 10. Longueur des noms de buffers
 
-## À confirmer par le référentiel historique
+## FRED historique : 15 caractères maximum
 
-Aucune limite moderne ne doit être inventée avant analyse des règles historiques correspondantes.
+Le référentiel historique FRED limite le nom d’un buffer à :
+
+```text
+15 caractères
+```
+
+Cette limite reste la référence de **compatibilité FRED historique**.
+
+## Extension FREDPP : 64 caractères maximum
+
+FREDPP étend volontairement cette limite à :
+
+```text
+64 caractères
+```
+
+La règle devient donc :
+
+```text
+1 à 15 caractères  -> compatible FRED historique
+16 à 64 caractères -> extension FREDPP
+plus de 64         -> erreur
+```
+
+Cette extension permet d’utiliser des noms explicites dans un environnement moderne sans imposer les contraintes matérielles de l’environnement historique.
+
+Exemples :
+
+```text
+B(doc1)                                  # compatible FRED
+B(buffer_procedure_conversion_fichier)   # extension FREDPP
+```
+
+## Validation après expansion du flot
+
+La limite doit être contrôlée sur le **nom effectivement résolu**, et non seulement sur le texte source.
+
+Exemple :
+
+```text
+B(\S(nombuf))
+```
+
+Si `nombuf` contient un nom de buffer, le résultat de l’expansion doit être contrôlé avant utilisation :
+
+```text
+nom résolu <= 64 caractères -> accepté
+nom résolu > 64 caractères  -> erreur
+```
+
+Même principe pour une expression imbriquée telle que :
+
+```text
+\S(\S(nom_du_buffer))
+```
+
+La validation porte sur chaque nom de buffer effectivement résolu par le moteur de flot.
+
+Message recommandé :
+
+```text
+error: buffer name exceeds FREDPP limit of 64 characters
+```
+
+## Compatibilité
+
+Un nom de buffer de 16 à 64 caractères est valide dans FREDPP, mais ne doit pas être présenté comme compatible avec un interpréteur FRED historique.
+
+Cette différence constitue une **extension volontaire FREDPP**.
+
+---
+
+# 10 bis. Longueur des noms de modèles et registres
+
+Les limites des modèles et registres doivent être vérifiées séparément dans le référentiel historique avant de leur appliquer une extension FREDPP.
 
 Statut :
 
 ```text
-⚪ limite historique à vérifier
+⚪ à confirmer historiquement
 ```
 
-Cette règle concerne notamment :
-
-```text
-nom de buffer
-nom de modèle
-nom de registre
-```
-
-Lorsqu’une contrainte historique est nécessaire à la grammaire ou à la compatibilité, elle devra être ajoutée à cette page et couverte par des tests.
+FREDPP ne doit pas supposer automatiquement que les mêmes limites que pour les buffers s’appliquent à ces objets.
 
 ---
 
@@ -469,7 +535,7 @@ Cette règle vaut pour les commandes actuelles comme pour les commandes futures.
 | Taille d’un buffer | Pas de limite fixe FREDPP | ⚪ |
 | Longueur d’une ligne | Pas de limite moderne fixée | ⚪ |
 | Taille d’un fichier | Pas de limite FREDPP spécifique | ⚪ |
-| Nom de buffer | À vérifier historiquement | ⚪ |
+| Nom de buffer | 15 caractères historique / 64 FREDPP | ✅ |
 | Nom de modèle | À vérifier historiquement | ⚪ |
 | Nom de registre | À vérifier historiquement | ⚪ |
 | Taille totale d’une expansion | À étudier avant v1.0.0 | 🟡 |
@@ -521,6 +587,7 @@ Avant la publication de FREDPP v1.0.0 :
 - la détection des cycles doit être mise en œuvre lorsqu’elle est fiable ;
 - la politique concernant la taille maximale d’une expansion doit être décidée ;
 - aucune limite héritée de GCOS/TSS ne doit être reproduite sans justification ;
+- la limite des noms de buffers doit rester 15 caractères pour la compatibilité historique et 64 caractères pour FREDPP ;
 - les divergences volontaires doivent être documentées.
 
 ---
