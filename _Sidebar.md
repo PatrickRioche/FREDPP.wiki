@@ -20,6 +20,7 @@
 * \[\[Architecture]]
 * \[\[Développement et tests|Developpement-et-tests]]
 * \[\[Référence historique FRED|Reference-historique-FRED]]
+* \[\[Manuel programmeur FREDPP|Manuel-programmeur-FREDPP]]
 * \[\[FAQ]]
 
 \---
